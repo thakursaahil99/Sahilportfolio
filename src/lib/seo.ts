@@ -153,7 +153,7 @@ export function personSchema() {
       occupationLocation: { "@type": "Country", name: "India" },
       skills: "Next.js, React, TypeScript, Node.js, Laravel, Magento 2, PostgreSQL",
     })),
-    founder: { "@type": "Organization", name: "Glide in Bir", url: "https://glideinbir.vercel.app" },
+    founder: { "@type": "Organization", name: "Glide in Bir", url: "https://glideinbir.com" },
     alumniOf: experience
       .filter((e) => e.kind === "role" && e.company !== "Glide in Bir" && e.company !== "Training & Internship")
       .map((e) => ({ "@type": "Organization", name: e.company })),

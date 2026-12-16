@@ -20,6 +20,9 @@
 # production
 /build
 
+# made by scripts/optimize-images.mjs
+/public/optimized/
+
 # misc
 .DS_Store
 *.pem

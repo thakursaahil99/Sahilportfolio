@@ -42,6 +42,45 @@ const GH = "https://github.com/thakursaahil99";
 
 export const projects: Project[] = [
   {
+    slug: "dustline",
+    title: "DUSTLINE",
+    tagline: "Animated car and bike showroom you walk into in 3D",
+    category: "Motion Site",
+    summary:
+      "A multipage showroom for cars and superbikes: scroll to walk through the glass doors of a 3D showroom, build your car in a live configurator, and take it for a drive where the scroll wheel is the throttle.",
+    overview: [
+      "Car and bike websites usually show a grid of photos. DUSTLINE treats the site as the showroom itself: the home page is a 3D building you walk into as you scroll, with machines on turntables under the lights.",
+      "It is a static site with no build step — plain HTML, CSS and JavaScript, three.js for the 3D scenes and GSAP with ScrollTrigger for the motion. All vehicles, specs and brand details come from one data file, so every page fills itself in.",
+    ],
+    features: [
+      "3D showroom on the home page that you walk into by scrolling",
+      "Car configurator: paint, rims, glass and showroom lighting on a 3D model you can turn and zoom",
+      "\"The Drive\": scroll is the throttle, across desert, track, night and alpine roads",
+      "Cars, bikes and brand pages, model spec sheets and a side-by-side compare",
+      "Machine finder quiz and a test-ride booking page",
+    ],
+    stack: [
+      { label: "Frontend", items: ["HTML", "CSS", "JavaScript"] },
+      { label: "Motion & 3D", items: ["three.js", "GSAP", "ScrollTrigger"] },
+      { label: "Platform", items: ["Vercel"] },
+    ],
+    tags: ["three.js", "GSAP", "JavaScript", "3D"],
+    cover: "/projects/dustline/cover.jpg",
+    gallery: [
+      { src: "/projects/dustline/inside.jpg", caption: "Inside the showroom" },
+      { src: "/projects/dustline/build.jpg", caption: "Build your car — live 3D configurator" },
+      { src: "/projects/dustline/ride.jpg", caption: "The Drive — scroll is your throttle" },
+      { src: "/projects/dustline/cars.jpg", caption: "Choose your ride" },
+      { src: "/projects/dustline/compare.jpg", caption: "Head to head compare" },
+    ],
+    accent: "orange",
+    year: "2026",
+    role: "Designer & Frontend Developer",
+    link: "https://dustline-showroom.vercel.app",
+    repo: `${GH}/dustline-showroom`,
+    featured: true,
+  },
+  {
     slug: "miles-and-memories",
     title: "Miles & Memories",
     tagline: "Website for a Delhi tours, car rental and holiday agency",
@@ -110,43 +149,6 @@ export const projects: Project[] = [
     role: "Designer & Developer",
     link: "https://himachali-chulha.vercel.app",
     repo: `${GH}/himachali-chulha`,
-    featured: true,
-  },
-  {
-    slug: "honey-bee-digital",
-    title: "Honey Bee Digital",
-    tagline: "Local classifieds marketplace built with Laravel",
-    category: "eCommerce",
-    summary:
-      "A local marketplace where people post ads for products and services — mobiles, cars, bikes, furniture, property — and browse by category and city, built on Laravel with a clean, fast server-rendered frontend.",
-    overview: [
-      "A classifieds site lives or dies on how quickly someone can post an ad and how quickly a buyer nearby can find it. Posting takes two minutes, and every ad appears straight away on the listings, its category page and its city page.",
-      "It is a classic Laravel application: Eloquent models, Blade views, authentication, file uploads and feature tests, with SEO-friendly URLs such as /city/jaipur/mobiles.",
-    ],
-    features: [
-      "Registration and login; post, edit and delete ads with a photo",
-      "Category, city and city + category pages with clean URLs",
-      "All-listings page with search and filters",
-      "Seller contact shown only to signed-in users",
-      "My Ads dashboard and seeded demo data",
-      "Feature tests with PHPUnit",
-    ],
-    stack: [
-      { label: "Backend", items: ["Laravel", "PHP 8.4", "SQLite", "Eloquent"] },
-      { label: "Frontend", items: ["Blade", "Bootstrap"] },
-      { label: "Quality", items: ["PHPUnit"] },
-    ],
-    tags: ["Laravel", "PHP", "SQLite", "Bootstrap"],
-    cover: "/projects/honey-bee-digital/cover.jpg",
-    gallery: [
-      { src: "/projects/honey-bee-digital/listings.jpg", caption: "Just listed" },
-      { src: "/projects/honey-bee-digital/cities.jpg", caption: "Explore by city" },
-    ],
-    accent: "orange",
-    year: "2026",
-    role: "Full-Stack Developer",
-    link: "https://honey-bee-digital-tan.vercel.app",
-    repo: `${GH}/honey-bee-digital`,
     featured: true,
   },
   {
@@ -357,6 +359,42 @@ export const projects: Project[] = [
     year: "2024",
     role: "Frontend Developer",
     link: "https://www.plantshed.com",
+  },
+  {
+    slug: "honey-bee-digital",
+    title: "Honey Bee Digital",
+    tagline: "Local classifieds marketplace built with Laravel",
+    category: "eCommerce",
+    summary:
+      "A local marketplace where people post ads for products and services — mobiles, cars, bikes, furniture, property — and browse by category and city, built on Laravel with a clean, fast server-rendered frontend.",
+    overview: [
+      "A classifieds site lives or dies on how quickly someone can post an ad and how quickly a buyer nearby can find it. Posting takes two minutes, and every ad appears straight away on the listings, its category page and its city page.",
+      "It is a classic Laravel application: Eloquent models, Blade views, authentication, file uploads and feature tests, with SEO-friendly URLs such as /city/jaipur/mobiles.",
+    ],
+    features: [
+      "Registration and login; post, edit and delete ads with a photo",
+      "Category, city and city + category pages with clean URLs",
+      "All-listings page with search and filters",
+      "Seller contact shown only to signed-in users",
+      "My Ads dashboard and seeded demo data",
+      "Feature tests with PHPUnit",
+    ],
+    stack: [
+      { label: "Backend", items: ["Laravel", "PHP 8.4", "SQLite", "Eloquent"] },
+      { label: "Frontend", items: ["Blade", "Bootstrap"] },
+      { label: "Quality", items: ["PHPUnit"] },
+    ],
+    tags: ["Laravel", "PHP", "SQLite", "Bootstrap"],
+    cover: "/projects/honey-bee-digital/cover.jpg",
+    gallery: [
+      { src: "/projects/honey-bee-digital/listings.jpg", caption: "Just listed" },
+      { src: "/projects/honey-bee-digital/cities.jpg", caption: "Explore by city" },
+    ],
+    accent: "orange",
+    year: "2026",
+    role: "Full-Stack Developer",
+    link: "https://honey-bee-digital-tan.vercel.app",
+    repo: `${GH}/honey-bee-digital`,
   },
   {
     slug: "kitchen-auto-pilot",

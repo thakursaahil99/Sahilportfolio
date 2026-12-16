@@ -8,87 +8,67 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Résumé — Sahil Thakur, Full-Stack Developer & Software Engineer",
-  description: `Résumé of ${profile.name}, full-stack developer and software engineer — experience, client projects, selected projects and skills. Download as PDF.`,
+  description: `Résumé of ${profile.name}, full-stack developer and software engineer — experience, client work, selected projects and skills. Download as PDF.`,
   path: "/resume",
   type: "profile",
 });
 
 /*
- * A plain, conventional résumé: one column, black on white, one typeface,
- * standard section order, short bullet points. It reads well on screen,
- * prints to A4 and parses cleanly in applicant-tracking systems.
+ * One A4 sheet: a navy header, the story on the left, a quiet skills column on
+ * the right. On screen (md and up) it is laid out at its printed size, so what
+ * you see is what the PDF looks like; on phones the columns stack.
+ * When the content changes, re-export public/Sahil-Thakur-Resume.pdf from this page.
  */
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const dates = (date: string) => date.replace("—", "–");
 
-// Bullet points per role. Facts only — taken from the projects and role descriptions on this site.
+// What each role came down to. Facts only — from the projects and role descriptions on this site.
 const ROLE_POINTS: Record<string, string[]> = {
   "Glide in Bir": [
-    "Founded and built an all-in-one booking platform for paragliding in Bir Billing: tandem flights, courses, stays and travel in one flow.",
-    "Real-time slot availability on PostgreSQL with Prisma; Razorpay checkout with QR-code tickets sent by email.",
-    "Added an AI booking assistant with voice calls, and handle the product, design and deployment end to end.",
+    "Built a booking platform for flights, courses, stays and travel, end to end.",
+    "Live slot availability on PostgreSQL, Razorpay payments, QR-code e-tickets.",
+    "AI assistant that answers questions and takes voice calls.",
   ],
   Technodeft: [
-    "Developed Magento 2 eCommerce solutions and custom modules for client stores.",
-    "Built Laravel APIs, admin dashboards and backend systems for client projects.",
-    "Worked on performance optimisation and scalable backend applications.",
+    "Developed Magento 2 stores and custom modules for eCommerce clients.",
+    "Built Laravel APIs, admin dashboards and backend systems.",
   ],
-  "Training & Internship": [
-    "Web development training and internship covering HTML, CSS, JavaScript, PHP and databases.",
-    "Built first real-world web projects, including WordPress sites.",
-  ],
+  "Training & Internship": ["Learned web development by building real PHP and WordPress sites."],
 };
 
-// Short versions of the client-project descriptions, so each fits on one line.
 const CLIENT_LINE: Record<string, string> = {
-  "Redbean Hospitality": "Corporate site redesigns, the founder's personal-brand sites and a role-based HR portal for eleven departments.",
-  SanDisk: "Designed and built pages and components for the SanDisk website — category listings, product pages and campaigns.",
+  "Redbean Hospitality": "Corporate site redesigns and an HR portal for eleven departments.",
+  "Dell Store": "Full-stack Magento 2 store with a custom catalog and checkout.",
+  SanDisk: "Designed and built category, product and campaign pages.",
+  PlantShed: "Rebuilt the storefront of a plant eCommerce brand on Magento 2.",
 };
 
-// The projects a reader should see, in order.
-const SELECTED = ["kitchen-auto-pilot", "glideinbir-kart", "sahu-music", "site-craft", "quickcart"];
-
-const SKILLS: { label: string; items: string }[] = [
-  { label: "Languages", items: "TypeScript, JavaScript, PHP, Python, SQL, HTML, CSS" },
-  { label: "Frontend", items: "React, Next.js, Tailwind CSS, Zustand, TanStack Query, GSAP, Framer Motion" },
-  { label: "Backend", items: "Node.js, Express, NestJS, Laravel, FastAPI, REST APIs, GraphQL, WebSockets" },
-  { label: "Databases", items: "PostgreSQL, MySQL, MongoDB, Redis, Prisma, Supabase, Firebase" },
-  { label: "eCommerce", items: "Magento 2, Adobe Experience Manager, Razorpay, multi-vendor marketplaces" },
-  { label: "Mobile", items: "React Native (Expo), Flutter" },
-  { label: "Tools", items: "Git, GitHub, Docker, Vercel, Postman, Figma, AI APIs (Gemini, LLM / RAG)" },
+const SELECTED: { slug: string; line: string }[] = [
+  { slug: "kitchen-auto-pilot", line: "Website, student portal, admin and mobile app on one Laravel API." },
+  { slug: "glideinbir-kart", line: "Multi-vendor store with seller dashboard, NestJS API and React Native app." },
+  { slug: "sahu-music", line: "Music streaming on web, Android and iOS, with an admin console." },
+  { slug: "quickcart", line: "Magento 2 store: custom modules, REST API, sales dashboard, 156 tests." },
 ];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-6 print:mt-2.5">
-      <h2 className="break-after-avoid border-b border-neutral-800 pb-1 text-[12.5px] font-bold tracking-[0.08em] text-neutral-900 uppercase print:text-[10px]">
-        {title}
-      </h2>
-      <div className="mt-2.5 print:mt-1">{children}</div>
-    </section>
-  );
-}
+const SKILLS: { label: string; items: string[] }[] = [
+  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "GSAP"] },
+  { label: "Backend", items: ["Node.js", "NestJS", "Express", "Laravel", "PHP", "Python", "FastAPI"] },
+  { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"] },
+  { label: "eCommerce", items: ["Magento 2", "Adobe Experience Manager", "Razorpay"] },
+  { label: "Mobile", items: ["React Native", "Flutter"] },
+  { label: "Tools", items: ["Git", "Docker", "Vercel", "Figma", "Postman"] },
+];
 
-/** Title on the left, dates on the right. */
-function Row({ left, right }: { left: React.ReactNode; right?: React.ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-      <h3 className="text-[13.5px] font-semibold text-neutral-950 print:text-[10.5px]">{left}</h3>
-      {right && <span className="text-[12.5px] text-neutral-700 print:text-[9.5px]">{right}</span>}
-    </div>
-  );
+function Heading({ children }: { children: React.ReactNode }) {
+  return <h2 className="mb-2.5 border-b border-[#1c3d5a]/25 pb-1 text-[14px] font-bold text-[#1c3d5a]">{children}</h2>;
 }
-
-const bullets = "mt-1 list-disc space-y-0.5 pl-5 marker:text-neutral-500 print:mt-0.5 print:space-y-0";
-const meta = "mt-1 text-[12px] text-neutral-600 print:mt-0.5 print:text-[9.2px]";
 
 export default function ResumePage() {
   const roles = experience.filter((e) => e.kind === "role");
   const clients = experience.filter((e) => e.kind === "client");
-  const selected = SELECTED.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
   const contact = [
-    profile.location.split(",").slice(0, 2).join(","),
     { text: profile.email, href: `mailto:${profile.email}` },
     { text: host(SITE_URL), href: SITE_URL },
     ...profile.socials.map((s) => ({ text: host(s.href), href: s.href })),
@@ -101,162 +81,129 @@ export default function ResumePage() {
 
       <article
         id="resume"
-        className="mx-auto max-w-[820px] bg-white px-6 py-10 font-sans text-[13px] leading-[1.55] text-neutral-800 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] md:px-14 md:py-12 print:max-w-none print:p-0 print:text-[9.3px] print:leading-[1.3] print:shadow-none"
+        className="resume-sheet mx-auto flex max-w-[210mm] flex-col bg-white font-sans text-[11.8px] leading-[1.45] text-[#3b4650] md:min-h-[297mm] print:h-[297mm] print:min-h-0 print:w-[210mm] print:max-w-none"
       >
-        {/* ---------- header ---------- */}
-        <header className="text-center">
-          <h1 className="text-[30px] font-bold tracking-tight text-neutral-950 print:text-[22px]">{profile.name}</h1>
-          <p className="mt-0.5 text-[14.5px] font-medium text-neutral-800 print:text-[11px]">
-            {profile.role} · Software Engineer
+        <header className="bg-[#1c3d5a] px-6 py-8 text-white md:px-[14mm] md:py-[8mm] print:px-[14mm] print:py-[8mm]">
+          <h1 className="text-[34px] leading-none font-bold tracking-[-0.02em]">{profile.name}</h1>
+          <p className="mt-1.5 text-[15px] text-[#c9dcec]">
+            {profile.role} in {profile.location.split(",").slice(0, 2).join(",")}
           </p>
-          <p className="mt-2 flex flex-wrap justify-center gap-x-2 text-[12.5px] text-neutral-700 print:mt-1 print:text-[9.3px]">
-            {contact.map((c, i) => (
-              <span key={typeof c === "string" ? c : c.text} className="whitespace-nowrap">
-                {i > 0 && <span className="mr-2 text-neutral-400">|</span>}
-                {typeof c === "string" ? (
-                  c
-                ) : (
-                  <a href={c.href} className="hover:underline">
-                    {c.text}
-                  </a>
-                )}
-              </span>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[11.5px]">
+            {contact.map((c) => (
+              <li key={c.text}>
+                <a href={c.href} className="hover:underline">
+                  {c.text}
+                </a>
+              </li>
             ))}
-          </p>
+          </ul>
         </header>
 
-        <Section title="Summary">
-          <p>
-            Full-stack developer with {profile.experienceYears} years of experience building web applications and
-            eCommerce stores end to end. Three years on Magento 2 and Laravel; now building products with Next.js, React,
-            TypeScript, Node.js, Laravel and React Native. Founder of Glide in Bir. {profile.status}.
-          </p>
-        </Section>
+        <div className="grid flex-1 md:grid-cols-[1fr_60mm] print:grid-cols-[1fr_60mm]">
+          <div className="space-y-5 px-6 py-7 md:py-[7mm] md:pr-[8mm] md:pl-[14mm] print:py-[7mm] print:pr-[8mm] print:pl-[14mm]">
+            <p className="text-[12.8px] leading-[1.5] text-[#1f2a33]">
+              Full-stack developer with {profile.experienceYears} years of experience building web applications and online
+              stores. I take products from the database to the final screen, and founded Glide in Bir, a paragliding booking
+              platform.
+            </p>
 
-        <Section title="Experience">
-          <ul className="space-y-3.5 print:space-y-1.5">
-            {roles.map((e) => (
-              <li key={e.company} className="break-inside-avoid">
-                <Row
-                  left={
-                    <>
-                      {e.role}
-                      <span className="font-normal text-neutral-700"> — {e.company}</span>
-                    </>
-                  }
-                  right={e.date.replace("—", "–")}
-                />
-                <ul className={bullets}>
-                  {(ROLE_POINTS[e.company] ?? [e.description]).map((pt, i) => (
-                    <li key={pt} className={e.company === "Training & Internship" && i > 0 ? "print:hidden" : undefined}>
-                      {pt}
+            <section>
+              <Heading>Experience</Heading>
+              <ul className="space-y-3">
+                {roles.map((e) => (
+                  <li key={e.company} className="break-inside-avoid">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                      <h3 className="text-[13.5px] font-semibold text-[#1f2a33]">{e.role}</h3>
+                      <span className="text-[12px]">{dates(e.date)}</span>
+                    </div>
+                    {/* the training entry names itself in its role */}
+                    {e.company !== "Training & Internship" && <p className="font-medium text-[#1c3d5a]">{e.company}</p>}
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#8aa4b8]">
+                      {(ROLE_POINTS[e.company] ?? [e.description]).map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section>
+              <Heading>Client work</Heading>
+              <ul className="space-y-2">
+                {clients.map((e) => (
+                  <li key={e.company} className="break-inside-avoid">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                      <h3>
+                        <span className="text-[13px] font-semibold text-[#1f2a33]">{e.company}</span>, {e.role}
+                      </h3>
+                      <span className="text-[12px]">{dates(e.date)}</span>
+                    </div>
+                    <p>{CLIENT_LINE[e.company] ?? e.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section>
+              <Heading>Selected projects</Heading>
+              <ul className="space-y-2">
+                {SELECTED.map(({ slug, line }) => {
+                  const p = projects.find((x) => x.slug === slug);
+                  if (!p) return null;
+                  return (
+                    <li key={slug} className="break-inside-avoid">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <h3 className="text-[13px] font-semibold text-[#1f2a33]">{p.title}</h3>
+                        {p.link && (
+                          <a href={p.link} className="text-[12px] text-[#1c3d5a] hover:underline">
+                            {host(p.link)}
+                          </a>
+                        )}
+                      </div>
+                      <p>{line}</p>
                     </li>
-                  ))}
-                </ul>
-                <p className={meta}>
-                  <span className="font-medium text-neutral-700">Tech:</span> {e.tech.join(", ")}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Section>
+                  );
+                })}
+              </ul>
+            </section>
+          </div>
 
-        <Section title="Client Projects">
-          <ul className="space-y-2.5 print:space-y-1">
-            {clients.map((e) => {
-              const p = e.slug ? projects.find((x) => x.slug === e.slug) : undefined;
-              return (
-                <li key={e.company} className="break-inside-avoid">
-                  <Row
-                    left={
-                      <>
-                        {e.company}
-                        <span className="font-normal text-neutral-700"> — {e.role}</span>
-                      </>
-                    }
-                    right={e.date.replace("—", "–")}
-                  />
-                  <p className="mt-0.5">{CLIENT_LINE[e.company] ?? e.description}</p>
-                  <p className={meta}>
-                    <span className="font-medium text-neutral-700">Tech:</span> {e.tech.join(", ")}
-                    {p?.link && <> · {host(p.link)}</>}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
+          <aside className="space-y-5 bg-[#eef3f7] px-6 py-7 md:px-[7mm] md:py-[7mm] print:px-[7mm] print:py-[7mm]">
+            <section>
+              <Heading>Skills</Heading>
+              <dl className="space-y-2.5">
+                {SKILLS.map((s) => (
+                  <div key={s.label}>
+                    <dt className="font-semibold text-[#1f2a33]">{s.label}</dt>
+                    <dd>{s.items.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
 
-        <Section title="Selected Projects">
-          <ul className="space-y-3 print:space-y-1.5">
-            {selected.map((p) => (
-              <li key={p.slug} className="break-inside-avoid">
-                <Row
-                  left={
-                    <>
-                      {p.title}
-                      <span className="font-normal text-neutral-700"> — {p.tagline}</span>
-                    </>
-                  }
-                  right={p.year}
-                />
-                <ul className={bullets}>
-                  {p.features.slice(0, 2).map((f, i) => (
-                    <li key={f} className={i > 0 ? "print:hidden" : undefined}>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <p className={meta}>
-                  <span className="font-medium text-neutral-700">Tech:</span> {p.stack.flatMap((s) => s.items).slice(0, 6).join(", ")}
-                  {p.link && (
-                    <>
-                      {" · "}
-                      <a href={p.link} className="hover:underline">
-                        {host(p.link)}
-                      </a>
-                    </>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2.5 text-[12px] text-neutral-600 print:mt-1.5 print:text-[9.2px]">
-            More projects with screenshots and live links: {host(SITE_URL)}/work
-          </p>
-        </Section>
+            <section>
+              <Heading>Education</Heading>
+              {profile.education.map((ed) => (
+                <div key={ed.title}>
+                  <h3 className="font-semibold text-[#1f2a33]">{ed.title}</h3>
+                  {ed.school && <p>{ed.school}</p>}
+                  {ed.year && <p>{dates(ed.year)}</p>}
+                </div>
+              ))}
+            </section>
 
-        <Section title="Skills">
-          <dl className="space-y-0.5">
-            {SKILLS.map((s) => (
-              <div key={s.label} className="flex gap-2">
-                <dt className="w-[92px] shrink-0 font-semibold text-neutral-900 print:w-[72px]">{s.label}</dt>
-                <dd>{s.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
+            <section>
+              <Heading>Languages</Heading>
+              <p>English, Hindi</p>
+            </section>
 
-        <Section title="Education & Languages">
-          <ul className="space-y-1">
-            {profile.education.map((ed) => (
-              <li key={ed.title}>
-                <Row
-                  left={
-                    <>
-                      {ed.title}
-                      {ed.school && <span className="font-normal text-neutral-700"> — {ed.school}</span>}
-                    </>
-                  }
-                  right={ed.year?.replace("—", "–")}
-                />
-              </li>
-            ))}
-          </ul>
-          <p className="mt-1">
-            <span className="font-semibold text-neutral-900">Languages:</span> English, Hindi
-          </p>
-        </Section>
+            <section>
+              <Heading>Availability</Heading>
+              <p>{profile.status}</p>
+            </section>
+          </aside>
+        </div>
       </article>
     </main>
   );

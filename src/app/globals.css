@@ -235,8 +235,14 @@ html[data-perf="lite"] .backdrop-blur-xl {
     background: #fff !important;
     color: #000 !important;
   }
+  /* the résumé is a full A4 sheet with its own margins and colours */
   @page {
-    margin: 10mm 11mm;
+    size: A4;
+    margin: 0;
+  }
+  .resume-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 

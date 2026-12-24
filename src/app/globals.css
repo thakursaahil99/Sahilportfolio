@@ -253,7 +253,7 @@ html[data-perf="lite"] .backdrop-blur-xl {
     background: #fff !important;
     color: #000 !important;
   }
-  /* the résumé is a full A4 sheet with its own margins and colours */
+  /* the résumé is two full A4 sheets with their own margins; each sheet is one printed page */
   @page {
     size: A4;
     margin: 0;
@@ -261,6 +261,11 @@ html[data-perf="lite"] .backdrop-blur-xl {
   .resume-sheet {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    overflow: hidden;
+    break-after: page;
+  }
+  .resume-sheet:last-child {
+    break-after: auto;
   }
 }
 

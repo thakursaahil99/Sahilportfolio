@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { experience, profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+import github from "@/data/github-contributions.json";
 import { SITE_URL } from "@/lib/site";
 import ResumeToolbar from "@/components/resume/ResumeToolbar";
 import JsonLd from "@/components/JsonLd";
@@ -8,70 +10,224 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Résumé — Sahil Thakur, Full-Stack Developer & Software Engineer",
-  description: `Résumé of ${profile.name}, full-stack developer and software engineer — experience, client work, selected projects and skills. Download as PDF.`,
+  description: `Résumé of ${profile.name}, full-stack developer and software engineer: work experience, client projects, selected projects and technical skills. Download as PDF.`,
   path: "/resume",
   type: "profile",
 });
 
 /*
- * One A4 sheet: a navy header, the story on the left, a quiet skills column on
- * the right. On screen (md and up) it is laid out at its printed size, so what
- * you see is what the PDF looks like; on phones the columns stack.
+ * A plain, classic two-page résumé: white A4 sheets, one column, black text, section
+ * headings with a rule under them. On screen (md and up) each sheet is laid out at its
+ * printed size, so what you see is what the PDF looks like; on phones it simply flows.
+ * Every line comes from facts already on this site (data/profile.ts, data/projects.ts).
  * When the content changes, re-export public/Sahil-Thakur-Resume.pdf from this page.
  */
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-const dates = (date: string) => date.replace("—", "–");
+const dates = (date: string) => date.replace(/\s*—\s*/, " – ");
+const job = (company: string) => experience.find((e) => e.company === company)!;
+const project = (slug: string) => projects.find((p) => p.slug === slug)!;
+// rounded down, so the résumé never claims more than the data shows
+const commitsLabel = `${(Math.floor(github.commits / 100) * 100).toLocaleString("en-IN")}+`;
 
-// What each role came down to. Facts only — from the projects and role descriptions on this site.
-const ROLE_POINTS: Record<string, string[]> = {
-  "Glide in Bir": [
-    "Built a booking platform for flights, courses, stays and travel, end to end.",
-    "Live slot availability on PostgreSQL, Razorpay payments, QR-code e-tickets.",
-    "AI assistant that answers questions and takes voice calls.",
-  ],
-  Technodeft: [
-    "Developed Magento 2 stores and custom modules for eCommerce clients.",
-    "Built Laravel APIs, admin dashboards and backend systems.",
-  ],
-  "Training & Internship": ["Learned web development by building real PHP and WordPress sites."],
-};
-
-const CLIENT_LINE: Record<string, string> = {
-  "Redbean Hospitality": "Corporate site redesigns and an HR portal for eleven departments.",
-  "Dell Store": "Full-stack Magento 2 store with a custom catalog and checkout.",
-  SanDisk: "Designed and built category, product and campaign pages.",
-  PlantShed: "Rebuilt the storefront of a plant eCommerce brand on Magento 2.",
-};
-
-const SELECTED: { slug: string; line: string }[] = [
-  { slug: "kitchen-auto-pilot", line: "Website, student portal, admin and mobile app on one Laravel API." },
-  { slug: "glideinbir-kart", line: "Multi-vendor store with seller dashboard, NestJS API and React Native app." },
-  { slug: "sahu-music", line: "Music streaming on web, Android and iOS, with an admin console." },
-  { slug: "quickcart", line: "Magento 2 store: custom modules, REST API, sales dashboard, 156 tests." },
+const SKILLS: { label: string; items: string }[] = [
+  { label: "Languages", items: "JavaScript, TypeScript, PHP, Python, SQL, HTML, CSS" },
+  { label: "Frontend", items: "React, Next.js, Tailwind CSS, Alpine.js, jQuery, Bootstrap, Framer Motion, GSAP, Three.js" },
+  { label: "Backend", items: "Node.js, Express, NestJS, Laravel, FastAPI, REST APIs, GraphQL, JWT authentication" },
+  { label: "eCommerce", items: "Magento 2 (themes, custom modules, REST API), Adobe Experience Manager, Razorpay" },
+  { label: "Databases", items: "PostgreSQL, MySQL, MongoDB, Redis, Prisma, Supabase, Firebase" },
+  { label: "Mobile", items: "React Native (Expo), Flutter, Capacitor, PWA" },
+  { label: "Tools", items: "Git, GitHub, Docker, Vercel, Netlify, Postman, Figma, PHPUnit, Vitest, Playwright" },
 ];
 
-const SKILLS: { label: string; items: string[] }[] = [
-  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "GSAP"] },
-  { label: "Backend", items: ["Node.js", "NestJS", "Express", "Laravel", "PHP", "Python", "FastAPI"] },
-  { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"] },
-  { label: "eCommerce", items: ["Magento 2", "Adobe Experience Manager", "Razorpay"] },
-  { label: "Mobile", items: ["React Native", "Flutter"] },
-  { label: "Tools", items: ["Git", "Docker", "Vercel", "Figma", "Postman"] },
+const WORK: { company: string; place?: string; points: string[] }[] = [
+  {
+    company: "Glide in Bir",
+    place: "Bir Billing, Himachal Pradesh",
+    points: [
+      "Built glideinbir.com: one booking flow for tandem flights, courses, hotels, camping, trekking and travel.",
+      "Real-time slot availability on PostgreSQL with Prisma; Razorpay checkout with QR-code e-tickets by email.",
+      "AI assistant that answers customer questions and takes voice calls. Built with Next.js and TypeScript.",
+    ],
+  },
+  {
+    company: "Technodeft",
+    points: [
+      "Developed Magento 2 storefronts, themes and custom modules for eCommerce clients.",
+      "Built Laravel APIs, admin dashboards and backend systems.",
+      "Worked on performance optimisation and scalable backend code for live applications.",
+    ],
+  },
+  {
+    company: "Training & Internship",
+    points: [
+      "Trained in HTML, CSS, JavaScript, PHP and databases, and built my first real projects in PHP and WordPress.",
+    ],
+  },
 ];
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-2.5 border-b border-[#1c3d5a]/25 pb-1 text-[14px] font-bold text-[#1c3d5a]">{children}</h2>;
+const CLIENTS: { company: string; points: string[] }[] = [
+  {
+    company: "SanDisk",
+    points: [
+      "Designer and developer on the SanDisk website for almost a year, on Adobe Experience Manager and Figma.",
+      "Category listings with filters, sorting and compare; product pages with capacity options and specifications.",
+      "Campaign banners and launch sections, responsive across desktop, tablet and mobile.",
+    ],
+  },
+  {
+    company: "Dell Store",
+    points: [
+      "Full-stack Magento 2 store with a custom catalog and checkout, GraphQL and a Tailwind CSS design system.",
+    ],
+  },
+  {
+    company: "PlantShed",
+    points: ["Rebuilt the Magento 2 storefront frontend with Tailwind CSS and Alpine.js for faster, cleaner browsing."],
+  },
+  {
+    company: "Redbean Hospitality",
+    points: [
+      "Corporate website and four Next.js / React redesigns, including a 3D version in React Three Fiber.",
+      "Internal HR portal (Next.js, Express, MongoDB): tasks, leaves, salary and attendance for eleven departments.",
+    ],
+  },
+];
+
+const SELECTED: { slug: string; what: string; stack: string; points: string[] }[] = [
+  {
+    slug: "watchwise",
+    what: "Face attendance and vehicle speed SaaS",
+    stack: "React, TypeScript, MediaPipe, ONNX Runtime, Capacitor, Express, MongoDB",
+    points: [
+      "Multi-tenant SaaS: face, QR or PIN attendance, vehicle speed, a person finder and hand-controlled 3D holograms.",
+      "One React codebase as website, PWA and Android / iOS apps; vision runs on the device and works offline.",
+      "Privacy by design: consent per purpose, and only encrypted face templates are stored, never photos.",
+    ],
+  },
+  {
+    slug: "clipgenius-ai",
+    what: "AI video clipping SaaS",
+    stack: "Next.js, FastAPI, Celery, Redis, PostgreSQL, FFmpeg, faster-whisper, MediaPipe",
+    points: [
+      "Turns long videos into short clips: word-level transcription, LLM moment scoring and speaker face tracking.",
+      "Browser editor for trim, split, crop and animated captions; MP4 export for Reels, Shorts and TikTok up to 4K.",
+    ],
+  },
+  {
+    slug: "glideinbir-kart",
+    what: "Multi-vendor marketplace",
+    stack: "Next.js, NestJS, Prisma, PostgreSQL, Redis, BullMQ, React Native",
+    points: [
+      "Storefront, seller dashboard and admin console in Next.js on a NestJS API with Redis caching and job queues.",
+      "GST-inclusive pricing, PIN-code delivery, Razorpay and cash on delivery, plus a React Native app.",
+    ],
+  },
+  {
+    slug: "kitchen-auto-pilot",
+    what: "Learning platform for a food academy",
+    stack: "Next.js, Laravel, PostgreSQL, Expo",
+    points: [
+      "Marketing site, student portal, admin console and mobile app on one Laravel API, with OTP sign-in.",
+      "Lesson player with progress tracking and certificates, in Hindi and English.",
+    ],
+  },
+  {
+    slug: "sahu-music",
+    what: "Music streaming app",
+    stack: "Next.js, Flutter, Node.js, Neon PostgreSQL",
+    points: ["Web app, PWA and Flutter apps for Android and iOS with background audio, playlists and an admin console."],
+  },
+  {
+    slug: "quickcart",
+    what: "Magento 2 electronics store",
+    stack: "Magento 2.4, PHP, MySQL, PHPUnit",
+    points: ["Custom modules, a REST API and an admin sales dashboard, with 156 unit tests and no core files changed."],
+  },
+  {
+    slug: "dustline",
+    what: "3D car and bike showroom",
+    stack: "JavaScript, three.js, GSAP",
+    points: ["Scroll-driven 3D showroom with a live car configurator and side-by-side model compare."],
+  },
+];
+
+/* ---------- pieces ---------- */
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-[4.6mm] first:mt-0">
+      <h2 className="mb-[2mm] border-b border-black pb-[0.6mm] text-[12.5pt] font-bold tracking-[0.06em] text-black uppercase">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
 }
 
-export default function ResumePage() {
-  const roles = experience.filter((e) => e.kind === "role");
-  const clients = experience.filter((e) => e.kind === "client");
+function Entry({
+  title,
+  org,
+  date,
+  link,
+  children,
+}: {
+  title: string;
+  org?: string;
+  date?: string;
+  link?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mt-[2.6mm] break-inside-avoid first:mt-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="text-[11pt] text-black">
+          <span className="font-bold">{title}</span>
+          {org && <span>, {org}</span>}
+        </h3>
+        {date && <span className="text-[10.5pt] text-black">{date}</span>}
+      </div>
+      {link && (
+        <a href={link} className="text-[10pt] text-[#1a4f8b] hover:underline">
+          {host(link)}
+        </a>
+      )}
+      {children}
+    </div>
+  );
+}
 
-  const contact = [
-    { text: profile.email, href: `mailto:${profile.email}` },
-    { text: host(SITE_URL), href: SITE_URL },
-    ...profile.socials.map((s) => ({ text: host(s.href), href: s.href })),
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-[0.6mm] list-disc space-y-[0.3mm] pl-[5mm] marker:text-black">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Sheet({ children, page }: { children: React.ReactNode; page: number }) {
+  return (
+    <article
+      aria-label={`Résumé, page ${page} of 2`}
+      className="resume-sheet relative mx-auto w-full max-w-[210mm] bg-white px-6 py-8 text-[10.5pt] leading-[1.36] text-[#1a1a1a] md:h-[297mm] md:px-[16mm] md:pt-[12mm] md:pb-[14mm] print:h-[297mm] print:w-[210mm] print:max-w-none print:px-[16mm] print:pt-[12mm] print:pb-[14mm]"
+      style={{ fontFamily: 'Calibri, Carlito, "Segoe UI", Arial, sans-serif' }}
+    >
+      {children}
+      <p className="absolute right-[16mm] bottom-[6mm] hidden text-[9pt] text-[#666] md:block print:block">
+        {profile.name} · Page {page} of 2
+      </p>
+    </article>
+  );
+}
+
+/* ---------- page ---------- */
+
+export default function ResumePage() {
+  const contactLines: { text: string; href?: string }[][] = [
+    [{ text: profile.location }, { text: profile.email, href: `mailto:${profile.email}` }],
+    [{ text: host(SITE_URL), href: SITE_URL }, ...profile.socials.map((s) => ({ text: host(s.href), href: s.href }))],
   ];
 
   return (
@@ -79,132 +235,121 @@ export default function ResumePage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Résumé", path: "/resume" }])} />
       <ResumeToolbar />
 
-      <article
-        id="resume"
-        className="resume-sheet mx-auto flex max-w-[210mm] flex-col bg-white font-sans text-[11.8px] leading-[1.45] text-[#3b4650] md:min-h-[297mm] print:h-[297mm] print:min-h-0 print:w-[210mm] print:max-w-none"
-      >
-        <header className="bg-[#1c3d5a] px-6 py-8 text-white md:px-[14mm] md:py-[8mm] print:px-[14mm] print:py-[8mm]">
-          <h1 className="text-[34px] leading-none font-bold tracking-[-0.02em]">{profile.name}</h1>
-          <p className="mt-1.5 text-[15px] text-[#c9dcec]">
-            {profile.role} in {profile.location.split(",").slice(0, 2).join(",")}
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[11.5px]">
-            {contact.map((c) => (
-              <li key={c.text}>
-                <a href={c.href} className="hover:underline">
-                  {c.text}
-                </a>
-              </li>
+      <div id="resume" className="space-y-8 print:space-y-0">
+        <Sheet page={1}>
+          <header className="text-center">
+            <h1 className="text-[24pt] leading-none font-bold tracking-[0.04em] text-black uppercase">{profile.name}</h1>
+            <p className="mt-[1.6mm] text-[12.5pt] text-black">{profile.role}</p>
+            {contactLines.map((line, n) => (
+              <p key={n} className={`${n ? "mt-[0.4mm]" : "mt-[1.6mm]"} text-[10pt]`}>
+                {line.map((c, i) => (
+                  <Fragment key={c.text}>
+                    {i > 0 && <span className="px-[1.6mm] text-[#888]">|</span>}
+                    {c.href ? (
+                      <a href={c.href} className="hover:underline">
+                        {c.text}
+                      </a>
+                    ) : (
+                      c.text
+                    )}
+                  </Fragment>
+                ))}
+              </p>
             ))}
-          </ul>
-        </header>
+          </header>
 
-        <div className="grid flex-1 md:grid-cols-[1fr_60mm] print:grid-cols-[1fr_60mm]">
-          <div className="space-y-5 px-6 py-7 md:py-[7mm] md:pr-[8mm] md:pl-[14mm] print:py-[7mm] print:pr-[8mm] print:pl-[14mm]">
-            <p className="text-[12.8px] leading-[1.5] text-[#1f2a33]">
-              Full-stack developer with {profile.experienceYears} years of experience building web applications and online
-              stores. I take products from the database to the final screen, and founded Glide in Bir, a paragliding booking
-              platform.
-            </p>
+          <div className="mt-[5mm]">
+            <Section title="Professional summary">
+              <p>
+                Full-stack developer with {profile.experienceYears} years of experience building websites, web applications and
+                eCommerce stores, using Magento 2, Laravel and PHP for commerce and Next.js, React, Node.js and PostgreSQL for web
+                apps. I designed and built pages for the SanDisk website, developed a Magento 2 store for Dell Store and founded
+                Glide in Bir, a paragliding booking platform. {projects.length} projects shipped and {commitsLabel} GitHub commits
+                in the last year.
+              </p>
+            </Section>
 
-            <section>
-              <Heading>Experience</Heading>
-              <ul className="space-y-3">
-                {roles.map((e) => (
-                  <li key={e.company} className="break-inside-avoid">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                      <h3 className="text-[13.5px] font-semibold text-[#1f2a33]">{e.role}</h3>
-                      <span className="text-[12px]">{dates(e.date)}</span>
-                    </div>
-                    {/* the training entry names itself in its role */}
-                    {e.company !== "Training & Internship" && <p className="font-medium text-[#1c3d5a]">{e.company}</p>}
-                    <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#8aa4b8]">
-                      {(ROLE_POINTS[e.company] ?? [e.description]).map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <Heading>Client work</Heading>
-              <ul className="space-y-2">
-                {clients.map((e) => (
-                  <li key={e.company} className="break-inside-avoid">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                      <h3>
-                        <span className="text-[13px] font-semibold text-[#1f2a33]">{e.company}</span>, {e.role}
-                      </h3>
-                      <span className="text-[12px]">{dates(e.date)}</span>
-                    </div>
-                    <p>{CLIENT_LINE[e.company] ?? e.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <Heading>Selected projects</Heading>
-              <ul className="space-y-2">
-                {SELECTED.map(({ slug, line }) => {
-                  const p = projects.find((x) => x.slug === slug);
-                  if (!p) return null;
-                  return (
-                    <li key={slug} className="break-inside-avoid">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                        <h3 className="text-[13px] font-semibold text-[#1f2a33]">{p.title}</h3>
-                        {p.link && (
-                          <a href={p.link} className="text-[12px] text-[#1c3d5a] hover:underline">
-                            {host(p.link)}
-                          </a>
-                        )}
-                      </div>
-                      <p>{line}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          </div>
-
-          <aside className="space-y-5 bg-[#eef3f7] px-6 py-7 md:px-[7mm] md:py-[7mm] print:px-[7mm] print:py-[7mm]">
-            <section>
-              <Heading>Skills</Heading>
-              <dl className="space-y-2.5">
+            <Section title="Technical skills">
+              <dl className="grid grid-cols-[28mm_1fr] gap-x-[3mm] gap-y-[0.8mm]">
                 {SKILLS.map((s) => (
-                  <div key={s.label}>
-                    <dt className="font-semibold text-[#1f2a33]">{s.label}</dt>
-                    <dd>{s.items.join(", ")}</dd>
+                  <div key={s.label} className="contents">
+                    <dt className="font-bold text-black">{s.label}</dt>
+                    <dd>{s.items}</dd>
                   </div>
                 ))}
               </dl>
-            </section>
+            </Section>
 
-            <section>
-              <Heading>Education</Heading>
-              {profile.education.map((ed) => (
-                <div key={ed.title}>
-                  <h3 className="font-semibold text-[#1f2a33]">{ed.title}</h3>
-                  {ed.school && <p>{ed.school}</p>}
-                  {ed.year && <p>{dates(ed.year)}</p>}
-                </div>
-              ))}
-            </section>
+            <Section title="Work experience">
+              {WORK.map((w) => {
+                const e = job(w.company);
+                const org = w.company === "Training & Internship" ? undefined : [w.company, w.place].filter(Boolean).join(", ");
+                return (
+                  <Entry key={w.company} title={e.role} org={org} date={dates(e.date)}>
+                    <Points items={w.points} />
+                  </Entry>
+                );
+              })}
+            </Section>
 
-            <section>
-              <Heading>Languages</Heading>
-              <p>English, Hindi</p>
-            </section>
+            <Section title="Client projects">
+              {CLIENTS.map((c) => {
+                const e = job(c.company);
+                return (
+                  <Entry key={c.company} title={c.company} org={e.role} date={dates(e.date)}>
+                    <Points items={c.points} />
+                  </Entry>
+                );
+              })}
+            </Section>
+          </div>
+        </Sheet>
 
-            <section>
-              <Heading>Availability</Heading>
-              <p>{profile.status}</p>
-            </section>
-          </aside>
-        </div>
-      </article>
+        <Sheet page={2}>
+          <Section title="Selected projects">
+            {SELECTED.map((s) => {
+              const p = project(s.slug);
+              return (
+                <Entry key={s.slug} title={p.title} org={s.what} date={p.year} link={p.link}>
+                  <p className="mt-[0.6mm] text-[10pt] italic">{s.stack}</p>
+                  <Points items={s.points} />
+                </Entry>
+              );
+            })}
+          </Section>
+
+          <Section title="Education">
+            {profile.education.map((ed) => (
+              <Entry key={ed.title} title={ed.title} org={ed.school || undefined} date={ed.year ? dates(ed.year) : undefined}>
+                {null}
+              </Entry>
+            ))}
+          </Section>
+
+          <Section title="Additional information">
+            <dl className="grid grid-cols-[28mm_1fr] gap-x-[3mm] gap-y-[0.8mm]">
+              <dt className="font-bold text-black">Languages</dt>
+              <dd>English, Hindi</dd>
+              <dt className="font-bold text-black">Portfolio</dt>
+              <dd>
+                {projects.length} projects with case studies and live links at{" "}
+                <a href={`${SITE_URL}/work`} className="text-[#1a4f8b] hover:underline">
+                  {host(SITE_URL)}/work
+                </a>
+              </dd>
+              <dt className="font-bold text-black">GitHub</dt>
+              <dd>
+                {github.total.toLocaleString("en-IN")} contributions in the last year at{" "}
+                <a href={`https://github.com/${github.login}`} className="text-[#1a4f8b] hover:underline">
+                  github.com/{github.login}
+                </a>
+              </dd>
+              <dt className="font-bold text-black">Availability</dt>
+              <dd>{profile.status}</dd>
+            </dl>
+          </Section>
+        </Sheet>
+      </div>
     </main>
   );
 }

@@ -17,7 +17,7 @@ export default function ResumeToolbar() {
     >
       <div>
         <p className="eyebrow">[ Résumé ]</p>
-        <p className="mt-2 text-sm text-ink/60">One page, ready to send or print.</p>
+        <p className="mt-2 text-sm text-ink/60">Two pages, ready to send or print.</p>
       </div>
       <div className="flex gap-3">
         <a

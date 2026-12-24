@@ -8,6 +8,7 @@ import Arsenal from "@/components/Arsenal";
 import Experience from "@/components/Experience";
 import Principles from "@/components/about/Principles";
 import Shipped from "@/components/about/Shipped";
+import GitHubActivity from "@/components/about/GitHubActivity";
 import FactSheet from "@/components/about/FactSheet";
 import ContactCTA from "@/components/ContactCTA";
 
@@ -29,9 +30,10 @@ export default function AboutPage() {
       <Arsenal />
       <Experience index="04" />
       <Shipped index="05" />
-      <Principles index="06" />
-      <FactSheet index="07" />
-      <ContactCTA index="08" />
+      <GitHubActivity index="06" />
+      <Principles index="07" />
+      <FactSheet index="08" />
+      <ContactCTA index="09" />
     </main>
   );
 }

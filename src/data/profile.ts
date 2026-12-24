@@ -19,8 +19,9 @@ export const profile = {
   // Use the same framing for both images so the reveal lines up; `focus` is
   // the point (0–1, from top-left) kept in frame on narrow screens — the face.
   heroImages: {
-    superhero: { src: "/hero/superhero.jpg", focus: [0.58, 0.32] as [number, number] },
-    original: { src: "/hero/sahil.jpg", focus: [0.49, 0.3] as [number, number] },
+    // Doctor Doom (Avengers: Doomsday) — the selfie is scaled and levelled so its eyes sit in the mask's eye slits
+    superhero: { src: "/hero/doom.jpg", focus: [0.61, 0.36] as [number, number] },
+    original: { src: "/hero/sahil-doom.jpg", focus: [0.61, 0.36] as [number, number] },
   },
   // the same photo, cropped for the About page, the menu and small avatars
   portrait: "/about/sahil.jpg",

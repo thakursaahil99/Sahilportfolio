@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { animate, motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { profile } from "@/data/profile";
+import { fullWebp } from "@/lib/hero-image";
 import { projects } from "@/data/projects";
 import { useCopyEmail } from "@/lib/use-copy-email";
 import { LENS_RIM, useHydrated, useTheme } from "@/lib/theme";
@@ -152,8 +153,8 @@ function XRay() {
       {hydrated && (
         <LiquidReveal
           targetRef={ref}
-          top={hero.armour.src}
-          bottom={hero.photo.src}
+          top={fullWebp(hero.armour.src)}
+          bottom={fullWebp(hero.photo.src)}
           topFocus={hero.armour.focus}
           bottomFocus={hero.photo.focus}
           rim={LENS_RIM[theme]}

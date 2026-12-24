@@ -74,7 +74,9 @@ export default function ScrambleText({ phrases, className, hold = 2600, start = 
   }, [start, hold]);
 
   return (
-    <span className={className} aria-label={phrases[0]}>
+    // aria-label isn't allowed on a plain span, so screen readers get the phrase as hidden text
+    <span className={className}>
+      <span className="sr-only">{phrases[0]}</span>
       <span aria-hidden="true">{output}</span>
     </span>
   );

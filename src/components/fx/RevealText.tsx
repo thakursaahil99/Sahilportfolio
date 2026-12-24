@@ -45,7 +45,8 @@ export default function RevealText({
       : { initial: "hidden", animate: play ? "show" : "hidden" };
 
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag className={className}>
+      <span className="sr-only">{text}</span>
       <motion.span className="inline" variants={container} {...trigger}>
         {words.map((word, wi) => (
           <span key={wi} aria-hidden="true" className="inline-block whitespace-nowrap">

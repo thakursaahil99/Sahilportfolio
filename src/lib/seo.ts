@@ -61,7 +61,7 @@ export const KEYWORDS = [
   "web developer Chandigarh",
 ];
 
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name} — ${ROLES.slice(0, 3).join(", ")}` };
+const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: `${profile.name} — ${ROLES.slice(0, 3).join(", ")}` };
 
 /**
  * Metadata for one page: title, description, canonical URL, and the Open Graph

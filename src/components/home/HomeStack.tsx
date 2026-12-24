@@ -15,7 +15,7 @@ function Row({ words, reverse = false, duration }: { words: string[]; reverse?: 
               <span key={w} className="flex items-center">
                 <span
                   className={`px-5 font-display text-[11vw] font-black uppercase leading-none tracking-[-0.04em] transition-colors duration-300 md:px-8 md:text-[5.6vw] ${
-                    i % 3 === 1 ? "text-ink hover:text-gold" : "text-ink/[0.14] hover:text-ink"
+                    i % 3 === 1 ? "text-ink hover:text-gold" : "text-ink/40 hover:text-ink"
                   }`}
                 >
                   {w}

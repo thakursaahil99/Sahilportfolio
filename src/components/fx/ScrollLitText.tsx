@@ -19,7 +19,8 @@ export default function ScrollLitText({
   const words = text.split(" ");
 
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <p ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((word, i) => (
         <Word
           key={i}

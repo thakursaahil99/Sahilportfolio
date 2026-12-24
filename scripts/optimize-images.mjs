@@ -34,6 +34,16 @@ async function optimize(file) {
     await sharp(file).resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
     made++;
   }
+  // the hero armour and photo fill the whole screen, phones included, so they also get a WebP at
+  // full size (2048px) — the WebGL lens draws them straight, without next/image
+  if (relative.startsWith("hero" + path.sep)) {
+    const target = path.join(OUT, `${relative}-full.webp`);
+    if ((await mtime(target)) < changed) {
+      await mkdir(path.dirname(target), { recursive: true });
+      await sharp(file).webp({ quality: 84 }).toFile(target);
+      made++;
+    }
+  }
 }
 
 const queue = [...sources];

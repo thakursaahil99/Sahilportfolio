@@ -1,5 +1,6 @@
 // Refreshes src/data/github-contributions.json — the last year of GitHub contributions shown on
-// the About page. Run it locally before a deploy: `npm run github`.
+// the About page. A GitHub Action (.github/workflows/github-activity.yml) runs it every day and
+// commits the result; locally: `npm run github`.
 // Auth: GITHUB_TOKEN if set, otherwise the token of the logged-in GitHub CLI (`gh auth token`).
 import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -14,6 +15,7 @@ const query = `query($login: String!) {
       totalCommitContributions
       totalPullRequestContributions
       totalRepositoryContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
@@ -36,7 +38,9 @@ const data = {
   login: LOGIN,
   fetchedAt: new Date().toISOString().slice(0, 10),
   total: c.contributionCalendar.totalContributions,
-  commits: c.totalCommitContributions,
+  // with a token that isn't the owner's (the Action's), work in private repos only shows up as
+  // "restricted" contributions; it is nearly all commits, so it is counted as commits
+  commits: c.totalCommitContributions + c.restrictedContributionsCount,
   pullRequests: c.totalPullRequestContributions,
   repositories: c.totalRepositoryContributions,
   // one entry per day, oldest first: [date, count, level 0–4]

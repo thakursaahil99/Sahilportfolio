@@ -12,7 +12,8 @@ import ScrambleText from "./fx/ScrambleText";
 import Magnetic from "./fx/Magnetic";
 import TLink from "./transition/TLink";
 import ThemeSwitch from "./ThemeSwitch";
-import { LENS_RIM, THEMES, useHydrated, useTheme } from "@/lib/theme";
+import { fullWebp } from "@/lib/hero-image";
+import { HERO_READY, LENS_RIM, THEMES, useHydrated, useTheme } from "@/lib/theme";
 
 // real case in the markup — the heading is uppercased with CSS
 const [FIRST_NAME, ...REST] = profile.name.split(" ");
@@ -24,6 +25,9 @@ const FACTS = [
   { value: profile.experienceYears, label: "Years building" },
   { value: String(projects.filter((p) => p.link).length), label: "Live on the web" },
 ];
+
+// tells the theme switch the new armour is in, so its reveal can open on it
+const heroReady = () => window.dispatchEvent(new Event(HERO_READY));
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,7 +58,7 @@ export default function Hero() {
           data-theme-only={t}
           className="absolute inset-0 bg-cover"
           style={{
-            backgroundImage: `url(${profile.heroImages[t].armour.src})`,
+            backgroundImage: `url(${fullWebp(profile.heroImages[t].armour.src)})`,
             backgroundPosition: profile.heroImages[t].armour.focus.map((v) => `${v * 100}%`).join(" "),
           }}
         />
@@ -63,13 +67,14 @@ export default function Hero() {
       {hydrated && (
         <LiquidReveal
           targetRef={sectionRef}
-          top={hero.armour.src}
-          bottom={hero.photo.src}
+          top={fullWebp(hero.armour.src)}
+          bottom={fullWebp(hero.photo.src)}
           topFocus={hero.armour.focus}
           bottomFocus={hero.photo.focus}
           rim={LENS_RIM[theme]}
           play={intro}
           onActiveChange={setActive}
+          onReady={heroReady}
         />
       )}
 

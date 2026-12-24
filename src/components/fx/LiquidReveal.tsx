@@ -183,6 +183,8 @@ export default function LiquidReveal({
 }: LiquidRevealProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playRef = useRef(play);
+  // how far the intro has played; kept across theme changes so new armour doesn't fade in from black again
+  const introRef = useRef(0);
   const cb = useRef({ onReady, onActiveChange });
   useEffect(() => {
     playRef.current = play;
@@ -345,7 +347,7 @@ export default function LiquidReveal({
 
     // ---------- loop ----------
     let raf = 0;
-    let intro = 0;
+    let intro = introRef.current;
     let slowFrames = 0;
     let lastDraw = 0;
     let lastScroll = -1;
@@ -356,7 +358,8 @@ export default function LiquidReveal({
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (!visible) {
+      // until both images are in, leave the canvas as it is rather than draw the placeholder colour
+      if (!visible || loaded < 2) {
         last = now;
         return;
       }
@@ -419,6 +422,7 @@ export default function LiquidReveal({
       }
 
       intro += ((playRef.current ? 1 : 0) - intro) * lerp(0.035);
+      introRef.current = intro;
       parX += ((pointer.inside ? pointer.x - 0.5 : 0) - parX) * lerp(0.05);
       parY += ((pointer.inside ? pointer.y - 0.5 : 0) - parY) * lerp(0.05);
 

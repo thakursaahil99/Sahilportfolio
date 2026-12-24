@@ -124,7 +124,7 @@ export default function Navbar() {
         />
 
         <nav className="relative flex items-center justify-between gap-4 text-ink">
-          <TLink href="/" onClick={() => setOpen(false)} className="group flex items-center gap-3" aria-label="Home">
+          <TLink href="/" onClick={() => setOpen(false)} className="group flex items-center gap-3">
             <Avatar className="h-9 w-9 transition-transform duration-500 group-hover:scale-110 md:h-10 md:w-10" />
             <span className="flex flex-col gap-1">
               <Logo className="text-[15px] sm:text-lg xl:text-xl" />

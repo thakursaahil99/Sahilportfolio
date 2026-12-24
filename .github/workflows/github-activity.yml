@@ -1,0 +1,31 @@
+# Keeps the GitHub chart on the About page current: every morning it fetches the last year of
+# contributions and commits src/data/github-contributions.json if it changed (the push makes
+# Vercel deploy).
+name: GitHub activity
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 06:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/github-contributions.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if the chart changed
+        run: |
+          if git diff --quiet src/data/github-contributions.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "GitHub activity: daily refresh" src/data/github-contributions.json
+          git push

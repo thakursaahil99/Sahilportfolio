@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { setTheme, useTheme, type ThemeName } from "@/lib/theme";
+import { profile } from "@/data/profile";
+import { fullWebp } from "@/lib/hero-image";
+import { switchTheme, useTheme, type ThemeName } from "@/lib/theme";
 
 // the dot is the theme's own colour, so it reads the same whichever theme is on
 // `short` is the label on phones, where four full names don't fit
@@ -28,7 +30,11 @@ export default function ThemeSwitch({ className = "" }: { className?: string }) 
             key={o.id}
             type="button"
             aria-pressed={on}
-            onClick={() => setTheme(o.id)}
+            onClick={(e) => {
+              const box = e.currentTarget.getBoundingClientRect();
+              const { armour, photo } = profile.heroImages[o.id];
+              switchTheme(o.id, { x: box.left + box.width / 2, y: box.top + box.height / 2 }, [fullWebp(armour.src), fullWebp(photo.src)]);
+            }}
             className={`relative whitespace-nowrap rounded-full px-3 py-1.5 font-mono md:px-3.5 text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${
               on ? "text-background" : "text-muted hover:text-ink"
             }`}

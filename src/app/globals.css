@@ -9,7 +9,19 @@
   --line: rgba(242, 239, 233, 0.12);
   --red: #ff2d20;
   --gold: #ffb547;
+  --heat: #ff7a3d;
   --arc: #5ef2ff;
+}
+
+/* Two looks, switched from the hero (see lib/theme.ts). "ironman" is the red and gold above;
+   "doom" (the default) swaps the same slots for Doctor Doom's green, so every class that
+   uses red / gold / molten follows without changes. */
+html[data-theme="doom"] {
+  --background: #050807;
+  --panel: #0b110e;
+  --red: #1fbf62;
+  --gold: #9ef0b4;
+  --heat: #42e08a;
 }
 
 @theme inline {
@@ -82,9 +94,15 @@ body {
     -1px 1px 0 rgba(242, 239, 233, 0.4);
 }
 
+/* markup for one theme only (the hero's fallback armour, theme-specific copy): hidden in the other */
+html[data-theme="doom"] [data-theme-only="ironman"],
+html[data-theme="ironman"] [data-theme-only="doom"] {
+  display: none;
+}
+
 /* molten gradient text */
 .text-molten {
-  background: linear-gradient(100deg, var(--gold) 0%, var(--red) 45%, #ff7a3d 70%, var(--gold) 100%);
+  background: linear-gradient(100deg, var(--gold) 0%, var(--red) 45%, var(--heat) 70%, var(--gold) 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -117,8 +135,8 @@ body {
   padding: 1px;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 181, 71, 0.7),
-    rgba(255, 45, 32, 0.25) 40%,
+    color-mix(in srgb, var(--gold) 70%, transparent),
+    color-mix(in srgb, var(--red) 25%, transparent) 40%,
     transparent 70%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -136,7 +154,7 @@ body {
   border-radius: inherit;
   background: radial-gradient(
     500px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 90, 40, 0.09),
+    color-mix(in srgb, var(--heat) 9%, transparent),
     transparent 60%
   );
   opacity: 0;

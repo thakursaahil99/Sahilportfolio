@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LENS_RIM, type RimColors } from "@/lib/theme-script";
 import { getPerfTier } from "@/lib/perf";
 
 /**
@@ -41,6 +42,8 @@ uniform float uRadius;
 uniform float uTime;
 uniform float uIntro;
 uniform float uScroll;
+uniform vec3 uRimA;
+uniform vec3 uRimB;
 
 // --- simplex noise (Ashima / Ian McEwan, MIT) ---
 vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
@@ -134,7 +137,7 @@ void main() {
   }
 
   // molten rim glow
-  vec3 rimCol = mix(vec3(1.0, 0.18, 0.1), vec3(1.0, 0.72, 0.28), n * 0.5 + 0.5);
+  vec3 rimCol = mix(uRimA, uRimB, n * 0.5 + 0.5);
   col += rimCol * rim * 0.55;
 
   // vignette + scroll fade + intro fade
@@ -160,7 +163,12 @@ interface LiquidRevealProps {
   play: boolean;
   onReady?: () => void;
   onActiveChange?: (active: boolean) => void;
+  /** the two colours the glowing rim of the lens blends between (0–1 RGB) */
+  rim?: RimColors;
 }
+
+// molten red → gold, the Iron Man look
+const DEFAULT_RIM = LENS_RIM.ironman;
 
 export default function LiquidReveal({
   top,
@@ -171,6 +179,7 @@ export default function LiquidReveal({
   play,
   onReady,
   onActiveChange,
+  rim = DEFAULT_RIM,
 }: LiquidRevealProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playRef = useRef(play);
@@ -236,6 +245,8 @@ export default function LiquidReveal({
     // image uv has y pointing down, gl has y up — flip focus y accordingly
     gl.uniform2f(uni.topFocus, topFocus[0], 1 - topFocus[1]);
     gl.uniform2f(uni.bottomFocus, bottomFocus[0], 1 - bottomFocus[1]);
+    gl.uniform3f(u("uRimA"), ...rim[0]);
+    gl.uniform3f(u("uRimB"), ...rim[1]);
 
     // ---------- textures ----------
     let loaded = 0;
@@ -445,7 +456,7 @@ export default function LiquidReveal({
       gl.deleteBuffer(buf);
       gl.deleteProgram(prog);
     };
-    // images / focus are fixed for the lifetime of the hero
+    // images / focus / rim change together (with the theme), so the image paths are enough
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [top, bottom, targetRef]);
 

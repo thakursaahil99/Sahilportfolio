@@ -16,7 +16,7 @@ function IdCard() {
   return (
     <SpotlightCard tilt={14} className="relative w-[300px] overflow-hidden bg-panel/85 p-6 backdrop-blur-xl md:w-[330px]">
       {/* holo sheen */}
-      <div className="pointer-events-none absolute inset-0 scale-150 animate-spin-slow bg-[conic-gradient(from_180deg_at_50%_50%,transparent,rgba(255,181,71,0.12),transparent,rgba(94,242,255,0.1),transparent)] opacity-80 [animation-duration:24s]" />
+      <div className="pointer-events-none absolute inset-0 scale-150 animate-spin-slow bg-[conic-gradient(from_180deg_at_50%_50%,transparent,color-mix(in_srgb,var(--gold)_12%,transparent),transparent,rgba(94,242,255,0.1),transparent)] opacity-80 [animation-duration:24s]" />
       {/* scanning line */}
       <motion.div
         className="pointer-events-none absolute inset-x-0 h-20 bg-gradient-to-b from-transparent via-gold/15 to-transparent"
@@ -26,7 +26,10 @@ function IdCard() {
 
       <div className="relative flex items-start justify-between">
         <div>
-          <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-gold">Stark Industries</p>
+          <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-gold">
+            <span data-theme-only="ironman">Stark Industries</span>
+            <span data-theme-only="doom">Kingdom of Latveria</span>
+          </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-muted">Developer clearance · L-5</p>
         </div>
         <span className="relative flex h-2.5 w-2.5">
@@ -38,7 +41,7 @@ function IdCard() {
       <div className="relative my-6 flex items-center gap-4">
         <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
           <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow">
-            <circle cx="50" cy="50" r="47" fill="none" stroke="#ffb547" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="3 5" />
+            <circle cx="50" cy="50" r="47" fill="none" style={{ stroke: "var(--gold)" }} strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="3 5" />
           </svg>
           <div className="relative h-12 w-12 overflow-hidden rounded-full bg-gradient-to-br from-red to-gold">
             <Image src={profile.avatar} alt="" fill sizes="48px" className="object-cover" />
@@ -164,7 +167,7 @@ function Collage() {
 export default function AboutHero() {
   return (
     <section className="relative overflow-hidden px-6 pt-32 pb-10 md:px-12 md:pt-40">
-      <div className="pointer-events-none absolute -top-40 right-0 h-[600px] w-[600px] bg-[radial-gradient(closest-side,rgb(255_45_32/0.2),transparent)]" />
+      <div className="pointer-events-none absolute -top-40 right-0 h-[600px] w-[600px] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--red)_20%,transparent),transparent)]" />
       <div className="relative grid gap-16 lg:grid-cols-[1fr_1fr] lg:items-center">
         <div>
           <p className="eyebrow mb-6">[ About ]</p>

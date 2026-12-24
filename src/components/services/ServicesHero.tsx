@@ -22,7 +22,7 @@ export default function ServicesHero() {
       {/* slow orbiting rings */}
       <div className="pointer-events-none absolute -right-[20vw] -top-[10vw] h-[70vw] w-[70vw] rounded-full border border-line md:h-[45vw] md:w-[45vw] md:-right-[8vw]">
         <div className="absolute inset-[12%] rounded-full border border-dashed border-ink/10 animate-spin-slow" />
-        <div className="absolute inset-[30%] rounded-full bg-[radial-gradient(closest-side,rgb(255_45_32/0.25),transparent)]" />
+        <div className="absolute inset-[30%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--red)_25%,transparent),transparent)]" />
       </div>
 
       {/* project screens — desktop only, the headline owns the phone layout */}

@@ -41,13 +41,6 @@ function isFirstVisit() {
   return firstVisit;
 }
 
-/** Blend two #rrggbb colours. */
-function mix(a: string, b: string, t: number) {
-  const ch = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
-  const c = [0, 1, 2].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t));
-  return `rgb(${c.join(",")})`;
-}
-
 /** Word whose letters rise out of a mask one after another (CSS animation, no JS per frame). */
 function Letters({ text, delay = 0, gradient = false }: { text: string; delay?: number; gradient?: boolean }) {
   const n = Math.max(1, text.length - 1);
@@ -58,7 +51,7 @@ function Letters({ text, delay = 0, gradient = false }: { text: string; delay?: 
           key={i}
           className="inline-block"
           style={{
-            color: gradient ? mix("#ffb547", "#ff2d20", i / n) : undefined,
+            color: gradient ? `color-mix(in srgb, var(--red) ${Math.round((i / n) * 100)}%, var(--gold))` : undefined,
             animation: `intro-rise 800ms ${OUT} ${delay + i * 40}ms both`,
           }}
         >
@@ -188,8 +181,8 @@ export default function Preloader() {
                 />
                 <defs>
                   <linearGradient id="intro-ring" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#ffb547" />
-                    <stop offset="1" stopColor="#ff2d20" />
+                    <stop offset="0" style={{ stopColor: "var(--gold)" }} />
+                    <stop offset="1" style={{ stopColor: "var(--red)" }} />
                   </linearGradient>
                 </defs>
               </svg>

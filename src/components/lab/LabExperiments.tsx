@@ -6,6 +6,7 @@ import { animate, motion, useMotionValue, useScroll, useSpring, useTransform, ty
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { useCopyEmail } from "@/lib/use-copy-email";
+import { LENS_RIM, useHydrated, useTheme } from "@/lib/theme";
 import { openCommandMenu } from "../CommandMenu";
 import Counter from "../fx/Counter";
 import LiquidReveal from "../fx/LiquidReveal";
@@ -128,20 +129,13 @@ const CHIPS = [
   { t: "Laravel", c: "bg-[#ff7a3d] text-background" },
 ];
 
-/** Blend two #rrggbb colours. */
-function mix(a: string, b: string, t: number) {
-  const ch = (hex: string, k: number) => parseInt(hex.slice(1 + k * 2, 3 + k * 2), 16);
-  const c = [0, 1, 2].map((k) => Math.round(ch(a, k) + (ch(b, k) - ch(a, k)) * t));
-  return `rgb(${c.join(",")})`;
-}
-
 function WaveLetter({ ch, i, n, progress }: { ch: string; i: number; n: number; progress: MotionValue<number> }) {
   // rounded so the server-rendered transform matches the client exactly (no hydration mismatch)
   const y = useTransform(progress, (p) => Math.round(Math.sin(p * Math.PI * 4 + i * 0.6) * 40));
   const rotate = useTransform(progress, (p) => Math.round(Math.cos(p * Math.PI * 4 + i * 0.6) * 100) / 10);
   // per-letter colour: background-clip text can't follow per-letter transforms
   return (
-    <motion.span className="inline-block" style={{ y, rotate, color: mix("#ffb547", "#ff2d20", i / Math.max(1, n - 1)) }}>
+    <motion.span className="inline-block" style={{ y, rotate, color: `color-mix(in srgb, var(--red) ${Math.round((i / Math.max(1, n - 1)) * 100)}%, var(--gold))` }}>
       {ch === " " ? " " : ch}
     </motion.span>
   );
@@ -150,16 +144,22 @@ function WaveLetter({ ch, i, n, progress }: { ch: string; i: number; n: number; 
 /** The hero's WebGL lens, in a box: the armour on top, the photo underneath. */
 function XRay() {
   const ref = useRef<HTMLDivElement>(null);
+  const theme = useTheme();
+  const hydrated = useHydrated();
+  const hero = profile.heroImages[theme];
   return (
     <div ref={ref} data-cursor="hidden" className="absolute inset-0 touch-pan-y select-none">
-      <LiquidReveal
-        targetRef={ref}
-        top={profile.heroImages.superhero.src}
-        bottom={profile.heroImages.original.src}
-        topFocus={profile.heroImages.superhero.focus}
-        bottomFocus={profile.heroImages.original.focus}
-        play
-      />
+      {hydrated && (
+        <LiquidReveal
+          targetRef={ref}
+          top={hero.armour.src}
+          bottom={hero.photo.src}
+          topFocus={hero.armour.focus}
+          bottomFocus={hero.photo.focus}
+          rim={LENS_RIM[theme]}
+          play
+        />
+      )}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-panel to-transparent" />
     </div>
   );
@@ -188,7 +188,7 @@ function LoaderRing() {
       <div className="relative h-36 w-36 md:h-44 md:w-44">
         <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
           <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-ink/10" />
-          <circle ref={ring} cx="50" cy="50" r="46" fill="none" stroke="#ff2d20" strokeWidth="2.4" strokeLinecap="round" strokeDasharray={LENGTH} strokeDashoffset={LENGTH} />
+          <circle ref={ring} cx="50" cy="50" r="46" fill="none" style={{ stroke: "var(--red)" }} strokeWidth="2.4" strokeLinecap="round" strokeDasharray={LENGTH} strokeDashoffset={LENGTH} />
         </svg>
         <span className="absolute inset-[9%] overflow-hidden rounded-full">
           <Image src={profile.avatar} alt="" fill sizes="176px" className="object-cover" />

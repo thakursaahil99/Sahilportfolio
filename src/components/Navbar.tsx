@@ -196,8 +196,8 @@ export default function Navbar() {
             transition={{ duration: 0.8, ease: EASE }}
             className="fixed inset-0 z-[110] flex flex-col justify-between overflow-hidden bg-panel px-6 pt-24 pb-8 lg:hidden"
           >
-            <div className="pointer-events-none absolute -right-1/3 -top-1/4 h-[70vh] w-[70vh] bg-[radial-gradient(closest-side,rgb(255_45_32/0.28),transparent)]" />
-            <div className="pointer-events-none absolute -bottom-1/4 -left-1/3 h-[60vh] w-[60vh] bg-[radial-gradient(closest-side,rgb(255_181_71/0.14),transparent)]" />
+            <div className="pointer-events-none absolute -right-1/3 -top-1/4 h-[70vh] w-[70vh] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--red)_28%,transparent),transparent)]" />
+            <div className="pointer-events-none absolute -bottom-1/4 -left-1/3 h-[60vh] w-[60vh] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--gold)_14%,transparent),transparent)]" />
 
             <ul className="relative">
               {NAV.map((item, i) => {

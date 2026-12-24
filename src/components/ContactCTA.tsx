@@ -52,7 +52,7 @@ export default function ContactCTA({ index = "05" }: { index?: string }) {
   // glow that follows the pointer across the card
   const gx = useMotionValue(50);
   const gy = useMotionValue(30);
-  const glow = useMotionTemplate`radial-gradient(620px circle at ${gx}% ${gy}%, rgb(255 80 40 / 0.16), transparent 65%)`;
+  const glow = useMotionTemplate`radial-gradient(620px circle at ${gx}% ${gy}%, color-mix(in srgb, var(--heat) 16%, transparent), transparent 65%)`;
 
   // portrait: parallax on scroll + tilt toward the pointer
   const { scrollYProgress } = useScroll({ target: cardRef, offset: ["start end", "end start"] });

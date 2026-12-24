@@ -11,6 +11,8 @@ import RevealText from "./fx/RevealText";
 import ScrambleText from "./fx/ScrambleText";
 import Magnetic from "./fx/Magnetic";
 import TLink from "./transition/TLink";
+import ThemeSwitch from "./ThemeSwitch";
+import { LENS_RIM, THEMES, useHydrated, useTheme } from "@/lib/theme";
 
 // real case in the markup — the heading is uppercased with CSS
 const [FIRST_NAME, ...REST] = profile.name.split(" ");
@@ -27,6 +29,9 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const intro = useIntroDone();
   const [active, setActive] = useState(false);
+  const theme = useTheme();
+  const hydrated = useHydrated();
+  const hero = profile.heroImages[theme];
 
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 20 },
@@ -41,23 +46,32 @@ export default function Hero() {
       data-cursor="hidden"
       className="relative h-[100svh] min-h-[640px] w-full overflow-hidden select-none touch-pan-y"
     >
-      {/* static fallback if WebGL is unavailable */}
-      <div
-        className="absolute inset-0 bg-cover"
-        style={{
-          backgroundImage: `url(${profile.heroImages.superhero.src})`,
-          backgroundPosition: profile.heroImages.superhero.focus.map((v) => `${v * 100}%`).join(" "),
-        }}
-      />
-      <LiquidReveal
-        targetRef={sectionRef}
-        top={profile.heroImages.superhero.src}
-        bottom={profile.heroImages.original.src}
-        topFocus={profile.heroImages.superhero.focus}
-        bottomFocus={profile.heroImages.original.focus}
-        play={intro}
-        onActiveChange={setActive}
-      />
+      {/* static fallback if WebGL is unavailable — one per theme, the other hidden with CSS so the
+          right armour shows from the first paint */}
+      {THEMES.map((t) => (
+        <div
+          key={t}
+          data-theme-only={t}
+          className="absolute inset-0 bg-cover"
+          style={{
+            backgroundImage: `url(${profile.heroImages[t].armour.src})`,
+            backgroundPosition: profile.heroImages[t].armour.focus.map((v) => `${v * 100}%`).join(" "),
+          }}
+        />
+      ))}
+      {/* mounted after hydration so it loads the saved theme's images first time, not the default's */}
+      {hydrated && (
+        <LiquidReveal
+          targetRef={sectionRef}
+          top={hero.armour.src}
+          bottom={hero.photo.src}
+          topFocus={hero.armour.focus}
+          bottomFocus={hero.photo.focus}
+          rim={LENS_RIM[theme]}
+          play={intro}
+          onActiveChange={setActive}
+        />
+      )}
 
       {/* readability */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background via-background/55 to-transparent" />
@@ -82,7 +96,9 @@ export default function Hero() {
               className="font-mono text-sm md:text-base tracking-[0.18em] text-ink"
             />
           </motion.div>
-          <motion.div {...fade(0.65)} className="hidden md:block text-right font-mono text-[10px] tracking-[0.25em] uppercase text-muted space-y-1.5">
+          <motion.div {...fade(0.65)} className="flex flex-col items-end gap-5">
+            <ThemeSwitch />
+            <div className="hidden md:block text-right font-mono text-[10px] tracking-[0.25em] uppercase text-muted space-y-1.5">
             <p className="flex items-center justify-end gap-2 text-gold">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3ddc84] opacity-70" />
@@ -92,6 +108,7 @@ export default function Hero() {
             </p>
             <p>{profile.location.split(",")[0]}, IN</p>
             <p>{profile.coordinates}</p>
+            </div>
           </motion.div>
         </div>
 

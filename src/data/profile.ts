@@ -14,14 +14,20 @@ export const profile = {
     "I'm a full-stack developer, software engineer and web designer — I design and build fast, scalable websites, web apps and eCommerce stores, from Magento storefronts and Laravel APIs to Node.js services and AI-powered Next.js interfaces.",
     "Currently building Glide in Bir, an all-in-one booking platform for paragliding experiences in Bir Billing, while taking on select freelance eCommerce and web app engagements.",
   ],
-  // Hero "x-ray" reveal: the superhero layer shows by default and the
-  // original photo melts through wherever the liquid lens goes.
-  // Use the same framing for both images so the reveal lines up; `focus` is
-  // the point (0–1, from top-left) kept in frame on narrow screens — the face.
+  // Hero "x-ray" reveal, one pair per theme (see lib/theme-script.ts): the armour shows by default
+  // and the photo melts through wherever the liquid lens goes. Each photo is scaled and levelled
+  // so its eyes sit in that armour's eye slits; `focus` is the point (0–1, from top-left) kept in
+  // frame on narrow screens — the face.
   heroImages: {
-    // Doctor Doom (Avengers: Doomsday) — the selfie is scaled and levelled so its eyes sit in the mask's eye slits
-    superhero: { src: "/hero/doom.jpg", focus: [0.61, 0.36] as [number, number] },
-    original: { src: "/hero/sahil-doom.jpg", focus: [0.61, 0.36] as [number, number] },
+    // Doctor Doom (Avengers: Doomsday)
+    doom: {
+      armour: { src: "/hero/doom.jpg", focus: [0.61, 0.36] as [number, number] },
+      photo: { src: "/hero/sahil-doom.jpg", focus: [0.61, 0.36] as [number, number] },
+    },
+    ironman: {
+      armour: { src: "/hero/ironman.jpg", focus: [0.58, 0.32] as [number, number] },
+      photo: { src: "/hero/sahil-ironman.jpg", focus: [0.49, 0.3] as [number, number] },
+    },
   },
   // the same photo, cropped for the About page, the menu and small avatars
   portrait: "/about/sahil.jpg",

@@ -34,7 +34,7 @@ export default function HomeAbout() {
       <div className="grid gap-4 md:grid-cols-6 lg:grid-cols-12 lg:gap-5">
         {/* statement */}
         <Reveal className={`${cell} flex flex-col justify-between gap-12 p-6 md:col-span-6 md:p-10 lg:col-span-7 lg:row-span-2 lg:p-12`}>
-          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 bg-[radial-gradient(closest-side,rgb(255_45_32/0.18),transparent)]" />
+          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--red)_18%,transparent),transparent)]" />
           <SplitReveal
             as="h2"
             text={STATEMENT}

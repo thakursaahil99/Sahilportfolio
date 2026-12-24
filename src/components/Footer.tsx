@@ -30,7 +30,7 @@ export default function Footer() {
   return (
     <footer data-no-print ref={ref} className="relative mt-10 overflow-hidden rounded-t-[2rem] border-t border-line bg-panel md:rounded-t-[3rem]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red to-transparent" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[80vw] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(255_45_32/0.14),transparent)]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[80vw] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--red)_14%,transparent),transparent)]" />
 
       {/* status strip */}
       <div className="relative border-b border-line py-3.5">

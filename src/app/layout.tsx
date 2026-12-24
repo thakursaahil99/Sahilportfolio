@@ -13,6 +13,7 @@ import CommandMenu from "@/components/CommandMenu";
 import { SITE_URL } from "@/lib/site";
 import { KEYWORDS, siteSchema } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import { DEFAULT_THEME, THEME_SCRIPT } from "@/lib/theme-script";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -63,7 +64,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${geistMono.variable} ${unbounded.variable} antialiased`}>
+    // data-theme is the default look; the inline script swaps in the visitor's saved choice before paint
+    <html
+      lang="en-IN"
+      data-theme={DEFAULT_THEME}
+      suppressHydrationWarning
+      className={`${geist.variable} ${geistMono.variable} ${unbounded.variable} antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full bg-background text-ink">
         <a href="#content" className="skip-link">
           Skip to content

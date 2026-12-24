@@ -7,6 +7,16 @@ import { getPerfTier } from "@/lib/perf";
  * Grid of dots that scatter away from the pointer and spring back. Dots near
  * the pointer heat up from ink to molten red/gold. Canvas 2D, paused off-screen.
  */
+// a pushed dot glows from the theme's gold (barely moved) to its red (pushed hard)
+const DOT_COLOURS = {
+  ironman: { gold: [255, 181, 71], red: [255, 45, 32] },
+  doom: { gold: [158, 240, 180], red: [31, 191, 98] },
+};
+function hotColour(t: number) {
+  const { gold, red } = DOT_COLOURS[document.documentElement.dataset.theme === "ironman" ? "ironman" : "doom"];
+  return `rgb(${gold.map((g, i) => Math.round(g + (red[i] - g) * t)).join(",")})`;
+}
+
 export default function DotField() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -84,7 +94,7 @@ export default function DotField() {
 
         const offset = Math.min(1, Math.hypot(d.x - d.hx, d.y - d.hy) / 30);
         const t = Math.max(heat, offset);
-        ctx.fillStyle = t > 0.02 ? `rgb(255,${Math.round(45 + 136 * (1 - t))},${Math.round(32 + 39 * (1 - t))})` : "rgba(242,239,233,0.22)";
+        ctx.fillStyle = t > 0.02 ? hotColour(t) : "rgba(242,239,233,0.22)";
         ctx.beginPath();
         ctx.arc(d.x, d.y, 1.4 + t * 2.2, 0, Math.PI * 2);
         ctx.fill();

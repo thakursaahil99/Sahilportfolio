@@ -29,6 +29,8 @@ function IdCard() {
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-gold">
             <span data-theme-only="ironman">Stark Industries</span>
             <span data-theme-only="doom">Kingdom of Latveria</span>
+            <span data-theme-only="thor">Realm of Asgard</span>
+            <span data-theme-only="spiderman">The Daily Bugle</span>
           </p>
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-muted">Developer clearance · L-5</p>
         </div>

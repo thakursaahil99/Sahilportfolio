@@ -4,9 +4,12 @@ import { motion } from "framer-motion";
 import { setTheme, useTheme, type ThemeName } from "@/lib/theme";
 
 // the dot is the theme's own colour, so it reads the same whichever theme is on
-const OPTIONS: { id: ThemeName; label: string; dot: string }[] = [
-  { id: "doom", label: "Doom", dot: "#1fbf62" },
-  { id: "ironman", label: "Iron Man", dot: "#ff2d20" },
+// `short` is the label on phones, where four full names don't fit
+const OPTIONS: { id: ThemeName; label: string; short: string; dot: string }[] = [
+  { id: "doom", label: "Doom", short: "Doom", dot: "#1fbf62" },
+  { id: "thor", label: "Thor", short: "Thor", dot: "#2f8cff" },
+  { id: "spiderman", label: "Spider-Man", short: "Spidey", dot: "#e8212e" },
+  { id: "ironman", label: "Iron Man", short: "Iron", dot: "#ff2d20" },
 ];
 
 /** Picks the hero armour and, with it, the colours of the whole site. */
@@ -39,7 +42,8 @@ export default function ThemeSwitch({ className = "" }: { className?: string }) 
             )}
             <span className="relative flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: o.dot }} />
-              {o.label}
+              <span className="sm:hidden">{o.short}</span>
+              <span className="hidden sm:inline">{o.label}</span>
             </span>
           </button>
         );

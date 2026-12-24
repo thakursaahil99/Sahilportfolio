@@ -11,9 +11,12 @@ import { getPerfTier } from "@/lib/perf";
 const DOT_COLOURS = {
   ironman: { gold: [255, 181, 71], red: [255, 45, 32] },
   doom: { gold: [158, 240, 180], red: [31, 191, 98] },
+  thor: { gold: [159, 216, 255], red: [47, 140, 255] },
+  spiderman: { gold: [109, 179, 255], red: [232, 33, 46] },
 };
 function hotColour(t: number) {
-  const { gold, red } = DOT_COLOURS[document.documentElement.dataset.theme === "ironman" ? "ironman" : "doom"];
+  const theme = document.documentElement.dataset.theme;
+  const { gold, red } = DOT_COLOURS[theme && theme in DOT_COLOURS ? (theme as keyof typeof DOT_COLOURS) : "doom"];
   return `rgb(${gold.map((g, i) => Math.round(g + (red[i] - g) * t)).join(",")})`;
 }
 

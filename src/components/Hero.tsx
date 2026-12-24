@@ -73,6 +73,9 @@ export default function Hero() {
         />
       )}
 
+      {/* Thor only: a lightning flash every few seconds (CSS, hidden in the other themes) */}
+      <div data-theme-only="thor" aria-hidden="true" className="thor-flash pointer-events-none absolute inset-0" />
+
       {/* readability */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background via-background/55 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-background/90 via-background/50 to-transparent md:h-56" />
@@ -86,8 +89,8 @@ export default function Hero() {
       </motion.div>
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8">
-        {/* top row */}
-        <div className="flex items-start justify-between gap-6">
+        {/* top row — on phones the theme switch gets its own line above "Currently" */}
+        <div className="flex flex-col-reverse items-start gap-5 md:flex-row md:justify-between md:gap-6">
           <motion.div {...fade(0.5)} className="max-w-xs">
             <p className="eyebrow mb-3">[ Currently ]</p>
             <ScrambleText
@@ -96,7 +99,7 @@ export default function Hero() {
               className="font-mono text-sm md:text-base tracking-[0.18em] text-ink"
             />
           </motion.div>
-          <motion.div {...fade(0.65)} className="flex flex-col items-end gap-5">
+          <motion.div {...fade(0.65)} className="flex flex-col items-start gap-5 md:items-end">
             <ThemeSwitch />
             <div className="hidden md:block text-right font-mono text-[10px] tracking-[0.25em] uppercase text-muted space-y-1.5">
             <p className="flex items-center justify-end gap-2 text-gold">

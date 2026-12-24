@@ -1,13 +1,16 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_THEME, THEME_KEY, type ThemeName } from "./theme-script";
+import { DEFAULT_THEME, THEME_KEY, THEMES, type ThemeName } from "./theme-script";
 
 export { THEMES, DEFAULT_THEME, LENS_RIM, type ThemeName, type RimColors } from "./theme-script";
 
 const EVENT = "themechange";
 
-const read = (): ThemeName => (document.documentElement.getAttribute("data-theme") === "ironman" ? "ironman" : "doom");
+const read = (): ThemeName => {
+  const t = document.documentElement.getAttribute("data-theme") as ThemeName;
+  return THEMES.includes(t) ? t : DEFAULT_THEME;
+};
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener(EVENT, onChange);

@@ -13,8 +13,8 @@
   --arc: #5ef2ff;
 }
 
-/* Two looks, switched from the hero (see lib/theme.ts). "ironman" is the red and gold above;
-   "doom" (the default) swaps the same slots for Doctor Doom's green, so every class that
+/* Four looks, switched from the hero (see lib/theme-script.ts). "ironman" is the red and gold
+   above; "doom" (the default), "thor" and "spiderman" swap the same slots, so every class that
    uses red / gold / molten follows without changes. */
 html[data-theme="doom"] {
   --background: #050807;
@@ -22,6 +22,22 @@ html[data-theme="doom"] {
   --red: #1fbf62;
   --gold: #9ef0b4;
   --heat: #42e08a;
+}
+/* Thor — Ragnarok / Infinity War: electric blue lightning, ice highlights, Ragnarok's neon purple */
+html[data-theme="thor"] {
+  --background: #05070d;
+  --panel: #0b0f1a;
+  --red: #2f8cff;
+  --gold: #9fd8ff;
+  --heat: #a35cff;
+}
+/* Spider-Man — Iron Spider (Infinity War): suit red with web-blue */
+html[data-theme="spiderman"] {
+  --background: #07070c;
+  --panel: #0e0e16;
+  --red: #e8212e;
+  --gold: #6db3ff;
+  --heat: #2f5fe0;
 }
 
 @theme inline {
@@ -95,9 +111,31 @@ body {
 }
 
 /* markup for one theme only (the hero's fallback armour, theme-specific copy): hidden in the other */
-html[data-theme="doom"] [data-theme-only="ironman"],
-html[data-theme="ironman"] [data-theme-only="doom"] {
+html[data-theme="doom"] [data-theme-only]:not([data-theme-only="doom"]),
+html[data-theme="thor"] [data-theme-only]:not([data-theme-only="thor"]),
+html[data-theme="spiderman"] [data-theme-only]:not([data-theme-only="spiderman"]),
+html[data-theme="ironman"] [data-theme-only]:not([data-theme-only="ironman"]) {
   display: none;
+}
+
+/* Thor theme: the stormy sky above the hero lights up now and then */
+.thor-flash {
+  background:
+    radial-gradient(55% 60% at 72% 12%, rgba(159, 216, 255, 0.42), transparent 70%),
+    radial-gradient(90% 80% at 40% 10%, rgba(163, 92, 255, 0.16), transparent 75%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: thor-flash 8s linear infinite 2s;
+}
+@keyframes thor-flash {
+  0%, 84%, 100% { opacity: 0; }
+  85% { opacity: 0.95; }
+  86.5% { opacity: 0.15; }
+  88% { opacity: 0.75; }
+  91% { opacity: 0; }
+}
+html[data-perf="lite"] .thor-flash {
+  animation: none;
 }
 
 /* molten gradient text */

@@ -24,6 +24,16 @@ export const profile = {
       armour: { src: "/hero/doom.jpg", focus: [0.61, 0.36] as [number, number] },
       photo: { src: "/hero/sahil-doom.jpg", focus: [0.61, 0.36] as [number, number] },
     },
+    // Thor in full armour
+    thor: {
+      armour: { src: "/hero/thor-asgard.jpg", focus: [0.69, 0.28] as [number, number] },
+      photo: { src: "/hero/sahil-thor-asgard.jpg", focus: [0.69, 0.28] as [number, number] },
+    },
+    // Spider-Man, Iron Spider suit — the photo's head is scaled to the mask's head
+    spiderman: {
+      armour: { src: "/hero/spiderman-iron.jpg", focus: [0.49, 0.35] as [number, number] },
+      photo: { src: "/hero/sahil-spiderman-iron.jpg", focus: [0.49, 0.35] as [number, number] },
+    },
     ironman: {
       armour: { src: "/hero/ironman.jpg", focus: [0.58, 0.32] as [number, number] },
       photo: { src: "/hero/sahil-ironman.jpg", focus: [0.49, 0.3] as [number, number] },

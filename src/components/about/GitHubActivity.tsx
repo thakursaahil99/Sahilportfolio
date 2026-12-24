@@ -10,8 +10,8 @@ type Day = { date: string; count: number; level: number };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-// one hue, dark → bright on the dark page: more contributions read as hotter
-const LEVELS = ["rgba(242,239,233,0.07)", "#4d1512", "#8f1f16", "#d4281b", "#ff5a40"];
+// GitHub's own green, dark → bright on the dark page: brighter means more contributions
+const LEVELS = ["rgba(242,239,233,0.07)", "#0e4429", "#006d32", "#26a641", "#39d353"];
 
 const DAYS: Day[] = (data.days as [string, number, number][]).map(([date, count, level]) => ({ date, count, level }));
 // GitHub's calendar starts on a Sunday, so every 7 days is one column
